@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text Translator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 380px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .header {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .header h1 {
+        color: white;
+        font-size: 20px;
+        margin-bottom: 5px;
+      }
+
+      .header p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 12px;
+      }
+
+      .content {
+        background: white;
+        padding: 20px;
+      }
+
+      .translate-box {
+        margin-bottom: 15px;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 80px;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 13px;
+        font-family: inherit;
+        resize: vertical;
+        transition: border-color 0.3s;
+      }
+
+      textarea:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .translate-btn {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        margin-bottom: 15px;
+      }
+
+      .translate-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .translate-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .result-box {
+        background: #f8f9fa;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 12px;
+        min-height: 80px;
+        margin-bottom: 10px;
+        display: none;
+      }
+
+      .result-box.visible {
+        display: block;
+      }
+
+      .result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .result-lang {
+        font-size: 11px;
+        color: #666;
+        font-weight: 600;
+      }
+
+      .result-text {
+        color: #333;
+        font-size: 14px;
+        line-height: 1.5;
+        word-wrap: break-word;
+      }
+
+      .copy-result-btn {
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 5px;
+        font-size: 11px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .copy-result-btn:hover {
+        background: #5568d3;
+      }
+
+      .error-box {
+        background: #fee;
+        border: 1px solid #fcc;
+        color: #c33;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        margin-bottom: 15px;
+        display: none;
+      }
+
+      .error-box.visible {
+        display: block;
+      }
+
+      .quick-actions {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+
+      .quick-btn {
+        flex: 1;
+        padding: 8px;
+        background: #f5f5f5;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .quick-btn:hover {
+        background: #e8e8e8;
+        border-color: #667eea;
+      }
+
+      .divider {
+        height: 1px;
+        background: #e0e0e0;
+        margin: 15px 0;
+      }
+
+      .instructions {
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .instructions strong {
+        color: #333;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .settings-link {
+        color: #667eea;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition: color 0.2s;
+      }
+
+      .settings-link:hover {
+        color: #5568d3;
+      }
+
+      .keyboard-hint {
+        font-size: 11px;
+        color: #999;
+      }
+
+      .loading {
+        text-align: center;
+        padding: 20px;
+        color: #667eea;
+      }
+
+      .spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 10px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>🌐 Text Translator</h1>
+      <p>Quick translation tool</p>
+    </div>
+
+    <div class="content">
+      <div id="errorBox" class="error-box"></div>
+
+      <div class="instructions">
+        <strong>✨ 100% FREE - No API Key Needed!</strong><br />
+        1. Select text on any webpage<br />
+        2. Right-click → "Translate" or press <strong>Ctrl+Shift+T</strong
+        ><br />
+        3. Or type/paste text below for quick translation<br />
+        <small style="color: #999">Powered by MyMemory Translation API</small>
+      </div>
+
+      <div class="translate-box">
+        <textarea
+          id="inputText"
+          placeholder="Type or paste text here to translate..."
+        ></textarea>
+      </div>
+
+      <button id="translateBtn" class="translate-btn">🔄 Translate</button>
+
+      <div id="resultBox" class="result-box">
+        <div class="result-header">
+          <span id="resultLang" class="result-lang"></span>
+          <button id="copyResultBtn" class="copy-result-btn">📋 Copy</button>
+        </div>
+        <div id="resultText" class="result-text"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="footer">
+        <a href="#" id="settingsLink" class="settings-link"> ⚙️ Settings </a>
+        <span class="keyboard-hint">Ctrl+Shift+T</span>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

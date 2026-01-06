@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text Translator - Settings</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        opacity: 0.9;
+        font-size: 14px;
+      }
+
+      .content {
+        padding: 30px;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+        font-size: 14px;
+      }
+
+      input[type='text'],
+      input[type='password'],
+      select {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+        font-family: inherit;
+      }
+
+      input[type='text']:focus,
+      input[type='password']:focus,
+      select:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .help-text {
+        font-size: 12px;
+        color: #666;
+        margin-top: 6px;
+        line-height: 1.5;
+      }
+
+      .help-text a {
+        color: #667eea;
+        text-decoration: none;
+      }
+
+      .help-text a:hover {
+        text-decoration: underline;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      button {
+        flex: 1;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-family: inherit;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .btn-secondary {
+        background: #f5f5f5;
+        color: #333;
+      }
+
+      .btn-secondary:hover {
+        background: #e0e0e0;
+      }
+
+      .status {
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        display: none;
+      }
+
+      .status.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        display: block;
+      }
+
+      .status.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+        display: block;
+      }
+
+      .instructions {
+        background: #f8f9fa;
+        border-left: 4px solid #667eea;
+        padding: 15px;
+        margin-top: 30px;
+        border-radius: 4px;
+      }
+
+      .instructions h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .instructions ol {
+        margin-left: 20px;
+        line-height: 1.8;
+        font-size: 13px;
+        color: #555;
+      }
+
+      .instructions ol li {
+        margin-bottom: 8px;
+      }
+
+      .instructions code {
+        background: #e9ecef;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-family: 'Courier New', monospace;
+        font-size: 12px;
+      }
+
+      .info-box {
+        background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+        border: 2px solid #667eea;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 25px;
+        text-align: center;
+      }
+
+      .info-box h3 {
+        color: #667eea;
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .info-box p {
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 8px;
+      }
+
+      .info-box strong {
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Text Translator Settings</h1>
+      </div>
+
+      <div class="content">
+        <div id="status" class="status"></div>
+
+        <div class="info-box">
+          <h3>✨ No API Key Required!</h3>
+          <p>
+            This extension uses the free MyMemory Translation API. No
+            registration, no API keys, completely free!
+          </p>
+          <p>
+            <strong>Limit:</strong> 1000 words per day (more than enough for
+            personal use)
+          </p>
+        </div>
+
+        <form id="settingsForm">
+          <div class="form-group">
+            <label for="targetLanguage">Default Target Language</label>
+            <select id="targetLanguage">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="it">Italian</option>
+              <option value="pt">Portuguese</option>
+              <option value="ru">Russian</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
+              <option value="zh-CN">Chinese (Simplified)</option>
+              <option value="zh-TW">Chinese (Traditional)</option>
+              <option value="ar">Arabic</option>
+              <option value="hi">Hindi</option>
+              <option value="nl">Dutch</option>
+              <option value="pl">Polish</option>
+              <option value="tr">Turkish</option>
+              <option value="sv">Swedish</option>
+              <option value="da">Danish</option>
+              <option value="no">Norwegian</option>
+              <option value="fi">Finnish</option>
+              <option value="cs">Czech</option>
+              <option value="el">Greek</option>
+              <option value="he">Hebrew</option>
+              <option value="th">Thai</option>
+              <option value="vi">Vietnamese</option>
+              <option value="id">Indonesian</option>
+            </select>
+            <div class="help-text">
+              The language to translate text into (source language is
+              auto-detected)
+            </div>
+          </div>
+
+          <div class="button-group">
+            <button type="submit" class="btn-primary">Save Settings</button>
+            <button type="button" id="testButton" class="btn-secondary">
+              Test Translation
+            </button>
+          </div>
+        </form>
+
+        <div class="instructions">
+          <h3>📋 How It Works</h3>
+          <ol>
+            <li>Select your preferred target language above</li>
+            <li>Click "Save Settings"</li>
+            <li>
+              Start translating! Select text on any webpage and right-click →
+              "Translate"
+            </li>
+            <li>
+              Or use the keyboard shortcut:
+              <strong>Ctrl+Shift+T</strong> (Cmd+Shift+T on Mac)
+            </li>
+          </ol>
+          <p style="margin-top: 15px">
+            <strong>Note:</strong> This extension uses MyMemory Translation API,
+            which provides free translations with a daily limit of 1000 words.
+            No account or API key needed!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

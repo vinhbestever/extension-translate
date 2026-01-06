@@ -1,0 +1,78 @@
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# API Keys and Secrets (IMPORTANT!)
+.env
+.env.local
+.env.*.local
+config/secrets.json
+apikey.txt
+
+# OS Files
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.cache
+
+# Archives
+*.zip
+*.crx
+*.pem
+
+# Node modules (if you add any build tools later)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Distribution / Build files
+dist/
+build/
+*.crx
+*.pem
+
+# Test files
+test/
+tests/
+*.test.js
+*.spec.js
+
+# Documentation build
+docs/_build/
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# Optional: Chrome extension key (keep this private!)
+key.pem
+
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+.directory
+.Trash-*
+
