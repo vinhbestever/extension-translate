@@ -66,11 +66,79 @@
   padding: 16px;
 }
 
+.translation-result-with-audio {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 .translation-result {
   color: #333;
   line-height: 1.6;
   word-wrap: break-word;
   overflow-wrap: break-word;
+  flex: 1;
+}
+
+.translation-speaker-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.translation-speaker-btn:hover {
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.translation-speaker-btn .speaker-icon {
+  width: 20px;
+  height: 20px;
+  transition: all 0.2s ease;
+  display: block;
+  color: #667eea;
+}
+
+.translation-speaker-btn:hover .speaker-icon {
+  transform: scale(1.1);
+  color: #5568d3;
+}
+
+.translation-speaker-btn.speaking .speaker-icon {
+  animation: pulse-speaker 0.8s ease-in-out infinite;
+  color: #667eea;
+}
+
+.translation-speaker-btn.speaking .sound-wave {
+  animation: wave-pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes pulse-speaker {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.8;
+  }
+}
+
+@keyframes wave-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
 }
 
 /* Footer */
@@ -115,6 +183,14 @@
   font-size: 14px;
 }
 
+.translation-original-with-audio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
 .translation-original-text {
   font-size: 11px;
   color: #6c757d;
@@ -123,6 +199,17 @@
   white-space: nowrap;
   flex: 1;
   min-width: 0;
+}
+
+.translation-speaker-btn-small {
+  min-width: 20px;
+  height: 20px;
+  padding: 2px;
+}
+
+.translation-speaker-btn-small .speaker-icon {
+  width: 16px;
+  height: 16px;
 }
 
 /* Loading state */
@@ -200,6 +287,10 @@
     justify-content: center;
   }
   
+  .translation-original-with-audio {
+    justify-content: center;
+  }
+  
   .translation-original-text {
     text-align: center;
   }
@@ -229,6 +320,18 @@
     background: #4a1a1a;
     color: #ff9999;
     border-color: #6a2a2a;
+  }
+  
+  .translation-speaker-btn:hover {
+    background: rgba(102, 126, 234, 0.2);
+  }
+  
+  .translation-speaker-btn .speaker-icon {
+    color: #8b9aee;
+  }
+  
+  .translation-speaker-btn:hover .speaker-icon {
+    color: #a5b1f5;
   }
 }
 

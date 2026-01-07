@@ -2,6 +2,7 @@
 
 let currentTooltip = null;
 let currentSelection = null;
+let currentSpeakerButton = null;
 
 // Listen for messages from background script
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
@@ -92,15 +93,43 @@ function updateTooltipContent(tooltip, data) {
         <button class="translation-close" title="Close">×</button>
       </div>
       <div class="translation-content">
-        <div class="translation-result">${escapeHtml(data.translation)}</div>
+          <div class="translation-result-with-audio">
+            <div class="translation-result">${escapeHtml(
+              data.translation
+            )}</div>
+            <button class="translation-speaker-btn" data-text="${escapeHtml(
+              data.translation
+            )}" data-lang="${
+      data.targetLanguage
+    }" title="Listen to translation">
+              <svg class="speaker-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="sound-wave" d="M15.54 8.46C16.4774 9.39764 17.0039 10.6692 17.0039 11.995C17.0039 13.3208 16.4774 14.5924 15.54 15.53" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="sound-wave" d="M18.07 5.93C19.9447 7.80528 20.9979 10.3462 20.9979 13C20.9979 15.6538 19.9447 18.1947 18.07 20.07" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
       </div>
       <div class="translation-footer">
         <button class="translation-copy" title="Copy translation">
-          <span class="copy-icon">📋</span> Copy
+          <span class="copy-icon"></span> Copy
         </button>
-        <div class="translation-original-text">${escapeHtml(
-          data.originalText.substring(0, 100)
-        )}${data.originalText.length > 100 ? '...' : ''}</div>
+          <div class="translation-original-with-audio">
+            <div class="translation-original-text">${escapeHtml(
+              data.originalText.substring(0, 100)
+            )}${data.originalText.length > 100 ? '...' : ''}</div>
+            <button class="translation-speaker-btn translation-speaker-btn-small" data-text="${escapeHtml(
+              data.originalText
+            )}" data-lang="${
+      data.sourceLanguage
+    }" title="Listen to original text">
+              <svg class="speaker-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="sound-wave" d="M15.54 8.46C16.4774 9.39764 17.0039 10.6692 17.0039 11.995C17.0039 13.3208 16.4774 14.5924 15.54 15.53" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="sound-wave" d="M18.07 5.93C19.9447 7.80528 20.9979 10.3462 20.9979 13C20.9979 15.6538 19.9447 18.1947 18.07 20.07" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
       </div>
     `;
     // Re-attach event listeners after updating HTML
@@ -128,13 +157,26 @@ function setupTooltipEventListeners(tooltip, data) {
         await navigator.clipboard.writeText(data.translation);
         copyBtn.innerHTML = '<span class="copy-icon">✓</span> Copied!';
         setTimeout(() => {
-          copyBtn.innerHTML = '<span class="copy-icon">📋</span> Copy';
+          copyBtn.innerHTML = '<span class="copy-icon"></span> Copy';
         }, 2000);
       } catch (err) {
         console.error('Failed to copy:', err);
       }
     });
   }
+
+  // Speaker buttons for text-to-speech
+  const speakerButtons = tooltip.querySelectorAll('.translation-speaker-btn');
+  speakerButtons.forEach((button) => {
+    button.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const text = button.getAttribute('data-text');
+      const lang = button.getAttribute('data-lang');
+      if (text && lang) {
+        speakText(text, lang, button);
+      }
+    });
+  });
 
   // Prevent clicks inside popup from propagating
   tooltip.addEventListener('click', (e) => {
@@ -222,4 +264,123 @@ function getLanguageName(code) {
   };
 
   return languages[code] || code.toUpperCase();
+}
+
+// Text-to-speech functionality using Web Speech API
+function speakText(text, languageCode, button) {
+  // Check if browser supports speech synthesis
+  if (!window.speechSynthesis) {
+    console.error('Speech synthesis not supported in this browser');
+    return;
+  }
+
+  // If already speaking, stop it
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+
+    // If clicking the same button that's currently speaking, just stop
+    if (currentSpeakerButton === button) {
+      button.classList.remove('speaking');
+      currentSpeakerButton = null;
+      return;
+    }
+  }
+
+  // Remove speaking class from previous button
+  if (currentSpeakerButton) {
+    currentSpeakerButton.classList.remove('speaking');
+  }
+
+  // Create utterance
+  const utterance = new SpeechSynthesisUtterance(text);
+
+  // Set language - map common codes to proper locale codes
+  const localeMap = {
+    en: 'en-US',
+    es: 'es-ES',
+    fr: 'fr-FR',
+    de: 'de-DE',
+    it: 'it-IT',
+    pt: 'pt-PT',
+    ru: 'ru-RU',
+    ja: 'ja-JP',
+    ko: 'ko-KR',
+    zh: 'zh-CN',
+    'zh-CN': 'zh-CN',
+    'zh-TW': 'zh-TW',
+    ar: 'ar-SA',
+    hi: 'hi-IN',
+    nl: 'nl-NL',
+    pl: 'pl-PL',
+    tr: 'tr-TR',
+    sv: 'sv-SE',
+    da: 'da-DK',
+    no: 'no-NO',
+    fi: 'fi-FI',
+    cs: 'cs-CZ',
+    el: 'el-GR',
+    he: 'he-IL',
+    th: 'th-TH',
+    vi: 'vi-VN',
+    id: 'id-ID',
+    ms: 'ms-MY',
+    uk: 'uk-UA',
+    ro: 'ro-RO',
+    hu: 'hu-HU',
+    bg: 'bg-BG',
+    hr: 'hr-HR',
+    sk: 'sk-SK',
+    sl: 'sl-SI',
+    lt: 'lt-LT',
+    lv: 'lv-LV',
+    et: 'et-EE',
+  };
+
+  utterance.lang = localeMap[languageCode] || languageCode || 'en-US';
+
+  // Try to find a voice for this language
+  const voices = window.speechSynthesis.getVoices();
+  const matchingVoice = voices.find(
+    (voice) =>
+      voice.lang.startsWith(languageCode) || voice.lang === utterance.lang
+  );
+
+  if (matchingVoice) {
+    utterance.voice = matchingVoice;
+  }
+
+  // Set speech parameters
+  utterance.rate = 0.9; // Slightly slower for clarity
+  utterance.pitch = 1.0;
+  utterance.volume = 1.0;
+
+  // Add speaking class to button
+  button.classList.add('speaking');
+  currentSpeakerButton = button;
+
+  // Handle speech events
+  utterance.onend = () => {
+    button.classList.remove('speaking');
+    if (currentSpeakerButton === button) {
+      currentSpeakerButton = null;
+    }
+  };
+
+  utterance.onerror = (event) => {
+    console.error('Speech synthesis error:', event);
+    button.classList.remove('speaking');
+    if (currentSpeakerButton === button) {
+      currentSpeakerButton = null;
+    }
+  };
+
+  // Speak the text
+  window.speechSynthesis.speak(utterance);
+}
+
+// Load voices when they become available
+if (window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = () => {
+    window.speechSynthesis.getVoices();
+  };
 }
