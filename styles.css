@@ -367,3 +367,155 @@
   -ms-user-select: text;
 }
 
+/* ============================================
+   YouTube Subtitle Hover Translation Styles
+   ============================================ */
+
+/* Subtitle word styling */
+.subtitle-word {
+  cursor: pointer;
+  position: relative;
+  display: inline;
+  transition: color 0.2s ease;
+}
+
+.subtitle-word:hover {
+  color: #667eea;
+}
+
+/* Subtitle translation tooltip - Compact design */
+.subtitle-translation-tooltip {
+  position: absolute;
+  z-index: 2147483647; /* Maximum z-index - above everything including YouTube subtitles */
+  background: rgba(30, 30, 30, 0.98); /* Darker and more opaque */
+  backdrop-filter: blur(12px) saturate(180%); /* Stronger blur */
+  -webkit-backdrop-filter: blur(12px) saturate(180%); /* Safari support */
+  border-radius: 8px; /* Slightly smaller radius */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 
+              0 2px 8px rgba(0, 0, 0, 0.3),
+              0 0 0 1px rgba(255, 255, 255, 0.1); /* Stronger shadow + border */
+  padding: 0;
+  min-width: 80px; /* Reduced from 120px */
+  max-width: 280px; /* Reduced from 320px */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 12px; /* Reduced from 13px */
+  opacity: 0;
+  transform: translateY(-5px) scale(0.95);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: auto;
+  cursor: default;
+  user-select: none;
+}
+
+.subtitle-translation-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Arrow pointing down to the word */
+.subtitle-translation-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid rgba(30, 30, 30, 0.98);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Tooltip content - compact and minimal */
+.subtitle-tooltip-content {
+  color: white;
+  padding: 8px 12px; /* Reduced padding */
+  user-select: text;
+}
+
+.subtitle-tooltip-translation {
+  font-weight: 600;
+  font-size: 13px; /* Reduced from 14px */
+  line-height: 1.3; /* Tighter line height */
+  color: #ffffff;
+  margin-bottom: 3px; /* Reduced from 4px */
+}
+
+.subtitle-tooltip-original {
+  font-size: 10px; /* Reduced from 11px */
+  color: rgba(255, 255, 255, 0.5); /* Slightly more transparent */
+  font-style: italic;
+  margin-top: 3px; /* Reduced from 4px */
+}
+
+/* Loading state */
+.subtitle-tooltip-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+.subtitle-tooltip-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: subtitle-spin 0.8s linear infinite;
+}
+
+@keyframes subtitle-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error state */
+.subtitle-tooltip-error {
+  color: #ff9999;
+  font-size: 12px;
+}
+
+/* Light mode support for subtitle tooltip */
+@media (prefers-color-scheme: light) {
+  .subtitle-translation-tooltip {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 
+                0 2px 8px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+
+  .subtitle-translation-tooltip::after {
+    border-top-color: rgba(255, 255, 255, 0.98);
+  }
+
+  .subtitle-tooltip-translation {
+    color: #2d2d2d;
+  }
+
+  .subtitle-tooltip-original {
+    color: rgba(0, 0, 0, 0.5);
+  }
+
+  .subtitle-tooltip-spinner {
+    border-color: rgba(0, 0, 0, 0.2);
+    border-top-color: #667eea;
+  }
+
+  .subtitle-tooltip-error {
+    color: #d32f2f;
+  }
+}
+
+/* Ensure subtitle words don't break YouTube's subtitle styling */
+.ytp-caption-segment .subtitle-word {
+  font: inherit;
+  color: inherit;
+  text-shadow: inherit;
+}
+
+.ytp-caption-segment .subtitle-word:hover {
+  color: #667eea;
+}
+

@@ -190,6 +190,27 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     return true; // Indicate async response
   }
 
+  // Handle subtitle translation (returns result directly, no UI update)
+  if (request.action === 'translateSubtitle') {
+    (async () => {
+      try {
+        const translation = await callMyMemoryAPI(request.text, request.targetLanguage);
+        sendResponse({
+          success: true,
+          translation: translation.translatedText,
+          sourceLanguage: translation.detectedSourceLanguage
+        });
+      } catch (error) {
+        console.error('Subtitle translation error:', error);
+        sendResponse({
+          success: false,
+          error: getErrorMessage(error)
+        });
+      }
+    })();
+    return true; // Indicate async response
+  }
+
   // Don't return true for unhandled messages
   return false;
 });

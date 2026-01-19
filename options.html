@@ -272,6 +272,33 @@
             </div>
           </div>
 
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="enableSubtitleHover" style="width: auto; margin-right: 8px;">
+              Enable YouTube Subtitle Hover Translation
+            </label>
+            <div class="help-text">
+              When enabled, hovering over words in YouTube subtitles will show their translation
+            </div>
+          </div>
+
+          <div class="form-group" id="subtitleModeGroup">
+            <label>Subtitle Translation Mode</label>
+            <div style="margin-top: 10px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: normal;">
+                <input type="radio" name="subtitleMode" value="word" id="modeWord" style="width: auto; margin-right: 8px;">
+                Translate individual words
+              </label>
+              <label style="display: block; font-weight: normal;">
+                <input type="radio" name="subtitleMode" value="sentence" id="modeSentence" style="width: auto; margin-right: 8px;">
+                Translate entire sentence
+              </label>
+            </div>
+            <div class="help-text">
+              Choose whether to translate single words or the whole subtitle line
+            </div>
+          </div>
+
           <div class="button-group">
             <button type="submit" class="btn-primary">Save Settings</button>
             <button type="button" id="testButton" class="btn-secondary">

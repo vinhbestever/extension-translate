@@ -4,22 +4,55 @@ const statusDiv = document.getElementById('status');
 const settingsForm = document.getElementById('settingsForm');
 const targetLanguageSelect = document.getElementById('targetLanguage');
 const testButton = document.getElementById('testButton');
+const enableSubtitleHoverCheckbox = document.getElementById('enableSubtitleHover');
+const modeWordRadio = document.getElementById('modeWord');
+const modeSentenceRadio = document.getElementById('modeSentence');
+const subtitleModeGroup = document.getElementById('subtitleModeGroup');
 
 // Load saved settings
 chrome.storage.sync.get({
-  targetLanguage: 'en'
+  targetLanguage: 'en',
+  enableSubtitleHover: true,
+  subtitleTranslationMode: 'word'
 }, (settings) => {
   targetLanguageSelect.value = settings.targetLanguage;
+  enableSubtitleHoverCheckbox.checked = settings.enableSubtitleHover;
+  
+  if (settings.subtitleTranslationMode === 'word') {
+    modeWordRadio.checked = true;
+  } else {
+    modeSentenceRadio.checked = true;
+  }
+  
+  // Update subtitle mode group visibility
+  updateSubtitleModeVisibility();
 });
+
+// Update subtitle mode group visibility based on checkbox
+function updateSubtitleModeVisibility() {
+  if (enableSubtitleHoverCheckbox.checked) {
+    subtitleModeGroup.style.opacity = '1';
+    subtitleModeGroup.style.pointerEvents = 'auto';
+  } else {
+    subtitleModeGroup.style.opacity = '0.5';
+    subtitleModeGroup.style.pointerEvents = 'none';
+  }
+}
+
+enableSubtitleHoverCheckbox.addEventListener('change', updateSubtitleModeVisibility);
 
 // Save settings
 settingsForm.addEventListener('submit', (e) => {
   e.preventDefault();
   
   const targetLanguage = targetLanguageSelect.value;
+  const enableSubtitleHover = enableSubtitleHoverCheckbox.checked;
+  const subtitleTranslationMode = modeWordRadio.checked ? 'word' : 'sentence';
   
   chrome.storage.sync.set({
-    targetLanguage: targetLanguage
+    targetLanguage: targetLanguage,
+    enableSubtitleHover: enableSubtitleHover,
+    subtitleTranslationMode: subtitleTranslationMode
   }, () => {
     showStatus('Settings saved successfully! ✓', 'success');
     

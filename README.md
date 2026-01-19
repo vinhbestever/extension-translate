@@ -10,6 +10,7 @@ This extension enables quick text translation directly in your browser. Select a
 
 ## Features
 
+### Core Translation
 - **Free to Use** - No API key, registration, or credit card required
 - **Right-Click Context Menu** - Select text and right-click to translate
 - **Keyboard Shortcut** - Press `Ctrl+Shift+T` (or `Cmd+Shift+T` on Mac)
@@ -20,6 +21,14 @@ This extension enables quick text translation directly in your browser. Select a
 - **Dark Mode Support** - Adapts to your system theme
 - **Quick Access Popup** - Translate text via extension popup
 - **Easy Configuration** - Simple settings page for language preferences
+
+### NEW: YouTube Subtitle Hover Translation
+- **Hover to Translate** - Move mouse over subtitle words to see instant translations
+- **Two Translation Modes** - Choose between word-by-word or full sentence translation
+- **Smart Caching** - Remembers recent translations to reduce API calls
+- **Performance Optimized** - Smooth, non-blocking translation that doesn't interrupt playback
+- **Beautiful Mini Tooltips** - Dark/light mode support with smart positioning
+- **Easy Toggle** - Enable/disable in settings anytime
 
 ## Installation
 
@@ -75,12 +84,29 @@ This extension enables quick text translation directly in your browser. Select a
 3. Click "Translate" or press `Ctrl+Enter` / `Cmd+Enter`
 4. The translation will appear below
 
+### Method 4: YouTube Subtitle Hover (NEW!)
+
+1. Go to any YouTube video
+2. Enable subtitles/closed captions (CC button)
+3. Hover your mouse over any word in the subtitle
+4. After ~300ms, a mini tooltip appears with the translation
+5. Choose translation mode in Settings:
+   - **Word Mode**: Translates individual words
+   - **Sentence Mode**: Translates the entire subtitle line
+
+**Tips for YouTube Subtitles:**
+- Quickly move mouse across words - only the last word you pause on will translate
+- Translations are cached for instant repeat lookups
+- Works with auto-generated and manual subtitles
+- Disable anytime in extension settings
+
 ### Features in the Tooltip
 
 - **Language Information** - Shows source and target languages
 - **Copy Button** - Click to copy the translation to clipboard
 - **Close Button** - Click × or press Escape to close
 - **Auto-positioning** - Tooltip positions itself intelligently to stay visible
+- **Text-to-Speech** - Listen to pronunciation of translations
 
 ## Configuration
 
@@ -88,6 +114,8 @@ This extension enables quick text translation directly in your browser. Select a
 
 - **Target Language** - Default language to translate into (default: English)
 - **Auto Language Detection** - Automatically detects source language (always enabled)
+- **Enable YouTube Subtitle Hover** - Toggle subtitle hover translation on/off
+- **Subtitle Translation Mode** - Choose between Word or Sentence mode
 - **No API Key Required** - Works out of the box!
 
 ### Keyboard Shortcuts
@@ -199,6 +227,14 @@ This extension uses the **MyMemory Translation API**:
 - Check if the webpage has CSP (Content Security Policy) restrictions
 - Try refreshing the page
 
+### YouTube subtitle hover not working?
+
+- Make sure "Enable YouTube Subtitle Hover Translation" is checked in Settings
+- Verify subtitles/CC are enabled on the YouTube video
+- Try reloading the YouTube page
+- Check browser console for errors (F12)
+- Feature only works on youtube.com, not embedded videos
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
@@ -233,6 +269,8 @@ If you encounter any issues or have questions:
 
 ## Future Enhancements
 
+- [x] Text-to-speech for translations ✅
+- [x] YouTube subtitle hover translation ✅
 - [ ] Translation history
 - [ ] Favorite languages for quick switching
 - [ ] Text-to-speech for translations
